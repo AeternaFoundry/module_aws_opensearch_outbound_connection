@@ -18,6 +18,9 @@ Optional:
     - connection_properties (block):
         - cross_cluster_search (optional, block):
             - skip_unavailable (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -39,6 +42,10 @@ EOT
       cross_cluster_search = optional(object({
         skip_unavailable = optional(string)
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
     }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).

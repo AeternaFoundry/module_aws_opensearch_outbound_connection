@@ -29,5 +29,13 @@ resource "aws_opensearch_outbound_connection" "opensearch_outbound_connections" 
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
